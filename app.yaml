@@ -65,7 +65,7 @@ deploy:
   k8s:
     enabled: false
     hosts: []
-    storage: 50Gi
+    storage: 20Ti
     worker_tier: low
   images: [full]
   docker_compose: true
