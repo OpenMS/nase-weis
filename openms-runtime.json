@@ -2,9 +2,9 @@
   "channel": "nightly",
   "source_repository": "OpenMS/OpenMS",
   "source_ref": "nightly",
-  "source_commit": "01540e638431426a39b4d7acce41a5e2c738b235",
-  "image": "ghcr.io/openms/openms-executables@sha256:94caae674de3fc6a5cb7f26ccd5274b094986ca9f3c3480e2202a724b289fc92",
-  "openms_version": "3.7.0-pre-HEAD-2026-11-23",
-  "revision": "01540e6",
-  "pyopenms_version": "3.7.0.dev20261124"
+  "source_commit": "9a2a0b8e5e4888d421373dc782bcc061f21df621",
+  "image": "ghcr.io/openms/openms-executables@sha256:4eba8ab6b6c06ab4af0bfa78483f98e3010b2554a13f6c700f93f4018ba73e0f",
+  "openms_version": "3.7.0-pre-HEAD-2026-12-15",
+  "revision": "9a2a0b8",
+  "pyopenms_version": "3.7.0.dev20261216"
 }

@@ -68,7 +68,7 @@ The locally validated deployment is `docker/Dockerfile.app`, used by Compose
 and the strict CI regression gate. It takes native tools **and all their
 libraries/data** from the official OpenMS image digest in `openms-runtime.json`.
 It copies the template Python environment and installs the self-contained
-`pyopenms==3.7.0.dev20261124` wheel for ParamXML/mzML parsing from
+`pyopenms==3.7.0.dev20261216` wheel for ParamXML/mzML parsing from
 [the official nightly index](https://pypi.openms.de/simple/pyopenms/).
 `requirements.txt` uses that package-specific wheel page with `--find-links`;
 other Python packages continue to resolve from PyPI. This avoids loading the
@@ -143,3 +143,14 @@ both values itself for quantification and for the RNA comparison preset, so
 its runs are unaffected. The test suite passed
 **2347 tests** with the pinned native tools on `PATH`; none of the skipped
 tests belong to the nightly gate.
+
+Pin moved on 2026-12-16 to pyOpenMS `3.7.0.dev20261216` and native revision
+`9a2a0b8` (executables image digest
+`sha256:4eba8ab6b6c06ab4af0bfa78483f98e3010b2554a13f6c700f93f4018ba73e0f`),
+again because the previous wheel aged out of the nightly index and every
+install of `requirements.txt` failed. Upstream changes since `01540e6` touch
+the chemistry code (residue, ribonucleotide and theoretical spectrum classes)
+and add a DecoyDatabase flag, `keep_terminal_nucleotides` (default off, so
+decoys stay as before). The strict regression gate in CI compares every NME1
+assignment, score, q-value and mapping with the references recorded for
+`01540e6`; the tool schema fixtures carry the new version string.
