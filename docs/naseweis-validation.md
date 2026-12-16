@@ -85,10 +85,12 @@ service on `127.0.0.1:8501`. This host uses rootless Podman; the native Podman
 Compose provider was selected because its Docker-compatible API socket is not
 running. The application itself also ran natively on `127.0.0.1:8505`.
 
-The local container build pins the template runtime's manifest:
+The local container build pins the template runtime's manifest, the
+`v2.5.0-full` release image (untagged builds are pruned from the registry, so
+the pin names a release):
 
 ```
-ghcr.io/openms/streamlit-template@sha256:26640815c707bb685d57d197c591956cbc264a4736ab3ccee36c379aa486064e
+ghcr.io/openms/streamlit-template@sha256:fdad60032f8b0cb21b854717d1f7baa0569c16b6f80ba3780cfe6791369d3e1a
 ```
 
 That upstream image contains pyOpenMS/OpenMS 3.6 but omits the generated TOPP
