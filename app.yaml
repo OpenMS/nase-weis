@@ -76,6 +76,18 @@ deploy:
     topp_tools: [DecoyDatabase, NucleicAcidSearchEngine, FileConverter, FeatureFinderMetaboIdent, TextExporter]
     openms: "OpenMS/OpenMS@01540e638431426a39b4d7acce41a5e2c738b235"
   online_deployment: false
+
+# Optional CI checks, all on by default. An app with few CI minutes turns off
+# what it does not need (and sets deploy.desktop: [] to skip desktop builds).
+# ci:
+#   kind_tests: false             # kind deployments behind nginx and Traefik
+#   apptainer: false              # Apptainer test and SIF
+#   pr_images_always: false       # build images on a PR only when an image file changes
+#   example_workflow_tests: false # workflow-tests.yml (template example)
+#   openms_release: false         # PRs for new OpenMS releases
+#   python_release: false         # PRs for new Python versions
+#   contributors: false           # weekly contributor-list refresh PRs
+
 sync:
   app_owned:
     - app.yaml
@@ -131,3 +143,7 @@ sync:
     - k8s/overlays/*
     - CLAUDE.app.md
     - conda-requirements.txt
+    - requirements-app.txt
+    - requirements-nodeps.txt
+    - .python-version
+    - dependency-licenses.json
