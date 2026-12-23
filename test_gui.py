@@ -15,7 +15,7 @@ from src.common.common import page_setup  # noqa: F401
 def app(tmp_path, monkeypatch):
     # The runtime image sets this variable; always isolate each test even there.
     monkeypatch.setenv("LOCAL_WORKSPACES_DIR", str(tmp_path))
-    test = AppTest.from_file("app.py")
+    test = AppTest.from_file(str(Path("app.py").resolve()))
     settings = json.loads(Path("settings.json").read_text())
     settings.update(workspaces_dir=str(tmp_path), test=False)
     test.session_state.settings = settings
@@ -257,7 +257,7 @@ def test_first_visit_loads_settings_without_touching_personal_workspaces(
     tmp_path, monkeypatch
 ):
     monkeypatch.setenv("LOCAL_WORKSPACES_DIR", str(tmp_path))
-    fresh = AppTest.from_file("app.py").run(timeout=30)
+    fresh = AppTest.from_file(str(Path("app.py").resolve())).run(timeout=30)
     assert not fresh.exception
     assert fresh.title[0].value == "NASEWEIS"
     assert Path(fresh.session_state.workspace) == tmp_path / "default"
