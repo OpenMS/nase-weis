@@ -1,9 +1,9 @@
 {
-  "openms_version": "3.7.0-pre-HEAD-2026-11-23",
-  "source_commit": "01540e638431426a39b4d7acce41a5e2c738b235",
-  "revision": "01540e6",
-  "image": "ghcr.io/openms/openms-executables@sha256:94caae674de3fc6a5cb7f26ccd5274b094986ca9f3c3480e2202a724b289fc92",
-  "pyopenms_version": "3.7.0.dev20261124",
+  "openms_version": "3.7.0-pre-HEAD-2026-12-22",
+  "source_commit": "08ef6d0c2b399117263b1bba948eeb668575c882",
+  "revision": "08ef6d0",
+  "image": "ghcr.io/openms/openms-executables@sha256:86b60faf9fc343ce236419d1db990a429263bb1934045db34a0c6c503da73f13",
+  "pyopenms_version": "3.7.0.dev20261223",
   "inputs": {
     "example-data/mzML/NME1.mzML": "141aed27a88d8031c8b21025527624a236c558c24e6e81dfb2b6e1dfc2cd41f6",
     "example-data/fasta/NME1_Target.fasta": "180f7070ac55f4cc2b69cdfd3ee5d89503395746841933e418486c61c245a63e"

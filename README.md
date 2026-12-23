@@ -11,7 +11,7 @@ optional total-area normalization and relative condition comparisons. Native
 feature areas, featureXML, metadata and viewer evidence are retained per sample.
 
 Built on [OpenMS/streamlit-template](https://github.com/OpenMS/streamlit-template),
-with Streamlit 1.54, pinned **OpenMS nightly 3.7** command-line tools and pyOpenMS **3.7.0.dev20261124** from the official nightly wheel index. The framework is merged from `main`, so
+with Streamlit 1.54, pinned **OpenMS nightly 3.7** command-line tools and pyOpenMS **3.7.0.dev20261223** from the official nightly wheel index. The framework is merged from `main`, so
 future template updates retain their Git history.
 
 ## Run locally with containers
@@ -66,11 +66,12 @@ from the pinned template image. Native tools, libraries, data and registry stay
 together. A self-contained official pyOpenMS nightly wheel provides Python parsing;
 searches and database generation use the **3.7 nightly executables**.
 `openms-runtime.json` records the image digest and source commit
-`01540e638431426a39b4d7acce41a5e2c738b235`. New upstream nightlies do not
+`08ef6d0c2b399117263b1bba948eeb668575c882`. New upstream nightlies do not
 silently change existing deployments.
 
-The source-build Dockerfiles and desktop default select the same source
-commit. Simple images now include the same official nightly native runtime.
+The source-build Dockerfiles and the desktop build follow the OpenMS `nightly`
+branch (Dockerfiles can only clone a branch or tag), which was at this commit
+when it was pinned. Simple images now include the same official nightly native runtime.
 See [nightly features and validation](docs/naseweis-nightly.md) for details.
 
 On a host using Podman without a Docker-compatible API socket:
@@ -132,8 +133,8 @@ download again. Parameter imports validate the complete JSON before replacing
 saved settings; an invalid import leaves the previous settings intact.
 
 The example contains 512 MS1 and 2,116 MS2 spectra. With the tested OpenMS
-3.7 nightly container and default RNase T1 / 10 ppm settings, the example yields 163
-matches at q ≤ 0.05 and 301 without FDR filtering (3.6 yielded 299). Exact scores and counts can
+3.7 nightly container and default RNase T1 / 10 ppm settings, the example yields 143
+matches at q ≤ 0.05 and 301 without FDR filtering (3.6 yielded 163 and 299). Exact scores and counts can
 change with OpenMS versions. The example is a software demonstration, not a
 calibration of FDR estimation for a small RNA database.
 
