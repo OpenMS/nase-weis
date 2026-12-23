@@ -67,9 +67,17 @@ deploy:
     hosts: []
     storage: 20Ti
     worker_tier: low
-  images: [full]
+  # The simple image takes the nightly OpenMS tools from the official OpenMS
+  # executables image (Dockerfile_simple); the full image's source build
+  # cannot build the nightly on Ubuntu 24.04 (it needs libxml2 2.13).
+  images: [simple]
   docker_compose: true
   desktop: [windows, linux, macos]
+  # The desktop app's values (build-desktop-app.yaml reads them)
+  desktop_app:
+    name: NASEWEIS
+    topp_tools: [DecoyDatabase, NucleicAcidSearchEngine, FileConverter, FeatureFinderMetaboIdent, TextExporter]
+    openms: "OpenMS/OpenMS@nightly"
   online_deployment: false
 sync:
   app_owned:
@@ -109,6 +117,8 @@ sync:
     - src/plot_full_coverage.py
     - tests/test_naseweis*.py
     - test_gui.py
+    # Template example test; NASEWEIS has no simple workflow
+    - tests/test_simple_workflow.py
     - .coveragerc
     - .github/workflows/naseweis-regressions.yml
     - docker/Dockerfile.test

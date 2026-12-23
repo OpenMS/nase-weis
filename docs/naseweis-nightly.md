@@ -1,8 +1,8 @@
 # Nightly NASE and DecoyDatabase support
 
 The app targets the **OpenMS `nightly` branch**, pinned to
-[`01540e638431426a39b4d7acce41a5e2c738b235`](https://github.com/OpenMS/OpenMS/commit/01540e638431426a39b4d7acce41a5e2c738b235).
-The executable reports `3.7.0-pre-HEAD-2026-11-23`, revision `01540e6`.
+[`08ef6d0c2b399117263b1bba948eeb668575c882`](https://github.com/OpenMS/OpenMS/commit/08ef6d0c2b399117263b1bba948eeb668575c882).
+The executable reports `3.7.0-pre-HEAD-2026-12-22`, revision `08ef6d0`.
 `nightly` and `develop` are separate branches; parameters found only on a
 newer `develop` are not added here.
 
@@ -68,7 +68,7 @@ The locally validated deployment is `docker/Dockerfile.app`, used by Compose
 and the strict CI regression gate. It takes native tools **and all their
 libraries/data** from the official OpenMS image digest in `openms-runtime.json`.
 It copies the template Python environment and installs the self-contained
-`pyopenms==3.7.0.dev20261124` wheel for ParamXML/mzML parsing from
+`pyopenms==3.7.0.dev20261223` wheel for ParamXML/mzML parsing from
 [the official nightly index](https://pypi.openms.de/simple/pyopenms/).
 `requirements.txt` uses that package-specific wheel page with `--find-links`;
 other Python packages continue to resolve from PyPI. This avoids loading the
@@ -76,8 +76,10 @@ template's locally linked 3.6 wheel against the nightly native library.
 
 The source-build Dockerfiles select the same OpenMS source commit and align
 libxml2/Arrow and native Thermo-reader dependencies with upstream. Simple
-images use the official nightly native runtime. Desktop builds select the
-same source commit. These alternative images and desktop installers require
+images use the official nightly native runtime and are the images NASEWEIS
+publishes (`deploy.images` in `app.yaml`); the full images' source build is
+not used, because the nightly needs libxml2 2.13 and their Ubuntu 24.04 build
+stage has 2.9. Desktop builds follow the `nightly` branch. These alternative images and desktop installers require
 their platform CI builds; local validation covers the Compose image on Linux
 amd64. Updating the pin is an explicit change, accompanied by fresh schemas,
 scientific comparisons and the complete regression gate.
@@ -92,6 +94,7 @@ and fragment tolerances, one thread and default hyperscore.
 | OpenMS 3.6.0 | 163 | 299 | 22 / 32 |
 | Nightly `0707508` | 163 | 301 | 22 / 32 |
 | Nightly `01540e6` | 163 | 301 | 22 / 32 |
+| Nightly `08ef6d0` | 143 | 301 | 20 / 32 |
 
 All 163 filtered assignments and all 299 original unfiltered assignments
 remain. Among shared assignments, 33 filtered scores and 23 q-values change;
@@ -143,3 +146,22 @@ both values itself for quantification and for the RNA comparison preset, so
 its runs are unaffected. The test suite passed
 **2347 tests** with the pinned native tools on `PATH`; none of the skipped
 tests belong to the nightly gate.
+
+Validation on 2026-12-23 uses pyOpenMS `3.7.0.dev20261223` and native revision
+`08ef6d0` (executables image digest
+`sha256:86b60faf9fc343ce236419d1db990a429263bb1934045db34a0c6c503da73f13`).
+The move was again prompted by the pinned wheel ageing out of the nightly
+index. The unfiltered references are byte-for-byte unchanged: the same 301
+matches with the same hyperscores. The FDR-filtered search keeps 143 of the
+previous 163 matches and 20 of 22 mappings: hyperscores are identical, but 25
+q-values of shared matches change (for example 0.014599 → 0.034965 and
+0 → 0.007812), and the 20 dropped matches all had hyperscores below 90 and
+q-values between 0.043 and 0.049. The NME1 sequence coverage at q ≤ 0.05 falls
+from 0.65 to 0.62 (`AAUCGp` and `ACCUGp` are no longer mapped). OpenMS changed
+its FDR computation in this period (`FalseDiscoveryRate` fixes in #11282 and
+the FDR refactoring in #11280); the change has not been traced to one of them.
+NucleicAcidSearchEngine gains the advanced `max_decoy_reshuffle_attempts`
+(default 0, previous behaviour) and DecoyDatabase gains `rnase` (default
+`no cleavage`: whole sequences are reversed or shuffled) and
+`keep_terminal_nucleotides` (default false);
+the tool schemas are regenerated.

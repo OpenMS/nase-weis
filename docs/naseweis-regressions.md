@@ -91,11 +91,11 @@ readable review artifacts, not opaque hashes. Numeric comparisons allow
 `1e-9` relative/absolute rounding; assignments, row counts and sequence/position
 changes must match. Row ordering and runtime paths/timestamps are ignored.
 
-For pinned OpenMS nightly `01540e6`, default RNase T1 searches at 10 ppm and one thread produce:
+For pinned OpenMS nightly `08ef6d0`, default RNase T1 searches at 10 ppm and one thread produce:
 
 | Mode | Spectrum matches | Oligonucleotide mappings |
 | --- | ---: | ---: |
-| FDR q ≤ 0.05 | 163 | 22 |
+| FDR q ≤ 0.05 | 143 | 20 |
 | No FDR | 301 | 32 |
 
 The unfiltered mappings include 31 distinct oligonucleotide sequences. The

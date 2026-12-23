@@ -19,7 +19,11 @@ commonLabels:
 images:
   - name: openms-streamlit
     newName: ghcr.io/openms/nase-weis
-    newTag: v2.1.0-full
+    # Only where a new Application starts and the name CI loads its test image
+    # under: under Argo CD the ImageUpdater (openms-cluster-config) sets the
+    # newest release image on the Application. v2.1.3 is the first release
+    # with simple images.
+    newTag: v2.1.3-simple
 
 patches:
   # This app's values belong here, not in k8s/base or k8s/components: those
