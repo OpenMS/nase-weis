@@ -67,7 +67,10 @@ deploy:
     hosts: []
     storage: 20Ti
     worker_tier: low
-  images: [full]
+  # The simple image takes the nightly OpenMS tools from the official OpenMS
+  # executables image (Dockerfile_simple); the full image's source build
+  # cannot build the nightly on Ubuntu 24.04 (it needs libxml2 2.13).
+  images: [simple]
   docker_compose: true
   desktop: [windows, linux, macos]
   # The desktop app's values (build-desktop-app.yaml reads them)

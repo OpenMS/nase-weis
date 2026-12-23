@@ -76,8 +76,10 @@ template's locally linked 3.6 wheel against the nightly native library.
 
 The source-build Dockerfiles select the same OpenMS source commit and align
 libxml2/Arrow and native Thermo-reader dependencies with upstream. Simple
-images use the official nightly native runtime. Desktop builds and the
-source-build Dockerfiles follow the `nightly` branch. These alternative images and desktop installers require
+images use the official nightly native runtime and are the images NASEWEIS
+publishes (`deploy.images` in `app.yaml`); the full images' source build is
+not used, because the nightly needs libxml2 2.13 and their Ubuntu 24.04 build
+stage has 2.9. Desktop builds follow the `nightly` branch. These alternative images and desktop installers require
 their platform CI builds; local validation covers the Compose image on Linux
 amd64. Updating the pin is an explicit change, accompanied by fresh schemas,
 scientific comparisons and the complete regression gate.

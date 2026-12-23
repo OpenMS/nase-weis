@@ -69,9 +69,9 @@ searches and database generation use the **3.7 nightly executables**.
 `08ef6d0c2b399117263b1bba948eeb668575c882`. New upstream nightlies do not
 silently change existing deployments.
 
-The source-build Dockerfiles and the desktop build follow the OpenMS `nightly`
-branch (Dockerfiles can only clone a branch or tag), which was at this commit
-when it was pinned. Simple images now include the same official nightly native runtime.
+The desktop build follows the OpenMS `nightly` branch, which was at this commit
+when it was pinned. The published images are the simple ones; the full images'
+source build is not used, as the nightly needs libxml2 2.13. Simple images now include the same official nightly native runtime.
 See [nightly features and validation](docs/naseweis-nightly.md) for details.
 
 On a host using Podman without a Docker-compatible API socket:
