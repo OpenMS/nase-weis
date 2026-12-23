@@ -455,9 +455,13 @@ def test_invalid_pending_design_upload_preserves_valid_saved_design(setup_inputs
     app = app_for(folder, params={"mzML-files": files})
     app.run(timeout=30)
     before = design_path(folder).read_bytes()
-    app.session_state["_design-experiment-mzML-files-import"] = SimpleNamespace(
-        getvalue=lambda: (
-            b"source name\tcomment[data file]\tcharacteristics[biological replicate]\nsample\tcontrol_R1.mzML\t1.5\n"
+    # Upload through the widget: Streamlit 1.68 drops a value put straight
+    # into a file uploader's session state.
+    app.file_uploader(key="_design-experiment-mzML-files-import").set_value(
+        (
+            "design.sdrf",
+            b"source name\tcomment[data file]\tcharacteristics[biological replicate]\nsample\tcontrol_R1.mzML\t1.5\n",
+            "text/tab-separated-values",
         )
     )
     app.run(timeout=30)

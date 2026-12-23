@@ -150,7 +150,11 @@ def test_out_of_order_or_incomplete_start_has_no_phantom_run(
     )
     _run_page(app)
     app.text_input(key="runs-naseweis-next-name").set_value("My RNA experiment").run(timeout=30)
-    _button(app, "Start Workflow").click().run(timeout=30)
+    start = _button(app, "Start Workflow")
+    # A start the page already refuses is disabled; AppTest (Streamlit 1.68)
+    # does not click a disabled button, as a browser would not either.
+    if not start.disabled:
+        start.click().run(timeout=30)
     assert not app.exception
     assert app.error, f"{case} did not show actionable validation"
     assert not any("Traceback" in error.value for error in app.error)
