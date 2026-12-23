@@ -1,8 +1,9 @@
 # Python/UI dependencies and nightly TOPP tools have independent pinned roots.
-# Python bindings and native tools use the verified 2026-11-10 nightly.
+# Python bindings and native tools use the pinned nightly (openms-runtime.json);
+# the Python environment comes from the template image of commit 1a7788c.
 # Native libraries/data stay with their matching executables.
-ARG TEMPLATE_IMAGE=ghcr.io/openms/streamlit-template@sha256:26640815c707bb685d57d197c591956cbc264a4736ab3ccee36c379aa486064e
-ARG OPENMS_NIGHTLY_IMAGE=ghcr.io/openms/openms-executables@sha256:94caae674de3fc6a5cb7f26ccd5274b094986ca9f3c3480e2202a724b289fc92
+ARG TEMPLATE_IMAGE=ghcr.io/openms/streamlit-template@sha256:ded6448290dae53634679e235f0a0e2474a5f7d43c4ea91e535c4cddf4d5d073
+ARG OPENMS_NIGHTLY_IMAGE=ghcr.io/openms/openms-executables@sha256:86b60faf9fc343ce236419d1db990a429263bb1934045db34a0c6c503da73f13
 FROM ${TEMPLATE_IMAGE} AS python-runtime
 FROM ${OPENMS_NIGHTLY_IMAGE}
 USER root

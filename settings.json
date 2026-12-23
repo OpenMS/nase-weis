@@ -72,5 +72,11 @@
     },
     "contributors": {
         "enabled": true
-    }
+    },
+    "preload": [
+        "polars",
+        "pandas",
+        "pyopenms",
+        "openms_insight"
+    ]
 }
