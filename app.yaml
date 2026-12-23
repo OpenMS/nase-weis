@@ -70,6 +70,11 @@ deploy:
   images: [full]
   docker_compose: true
   desktop: [windows, linux, macos]
+  # The desktop app's values (build-desktop-app.yaml reads them)
+  desktop_app:
+    name: NASEWEIS
+    topp_tools: [DecoyDatabase, NucleicAcidSearchEngine, FileConverter, FeatureFinderMetaboIdent, TextExporter]
+    openms: "OpenMS/OpenMS@01540e638431426a39b4d7acce41a5e2c738b235"
   online_deployment: false
 sync:
   app_owned:
@@ -109,6 +114,8 @@ sync:
     - src/plot_full_coverage.py
     - tests/test_naseweis*.py
     - test_gui.py
+    # Template example test; NASEWEIS has no simple workflow
+    - tests/test_simple_workflow.py
     - .coveragerc
     - .github/workflows/naseweis-regressions.yml
     - docker/Dockerfile.test

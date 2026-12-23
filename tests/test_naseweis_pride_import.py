@@ -67,6 +67,9 @@ def import_app(tmp_path, monkeypatch, listing):
     starter = Mock()
     monkeypatch.setattr(ui, "resolve", resolver)
     monkeypatch.setattr(job, "start_import", starter)
+    # The editable table the tests read (the template shows an openms-insight
+    # table instead when openms-insight is installed; it has no AppTest element)
+    monkeypatch.setattr(ui, "_insight_table", lambda: None)
 
     def create(source=ui.PRIDE, *, cached=False):
         workspace = tmp_path / "workflow"
@@ -281,6 +284,7 @@ def test_real_naseweis_upload_registers_pride_only_manual_mapping_policy(
     listing,
 ):
     monkeypatch.setattr(ui, "resolve", Mock(return_value=listing))
+    monkeypatch.setattr(ui, "_insight_table", lambda: None)
     naseweis_app.session_state.settings["data_import"] = {"enabled": True}
     naseweis_app.run(timeout=30)
     naseweis_app.switch_page("content/topp_workflow_file_upload.py").run(timeout=30)
@@ -305,6 +309,7 @@ def test_configure_mapping_browse_preserves_pride_manual_choice(
     listing,
 ):
     monkeypatch.setattr(ui, "resolve", Mock(return_value=listing))
+    monkeypatch.setattr(ui, "_insight_table", lambda: None)
     naseweis_app.session_state.settings["data_import"] = {"enabled": True}
     naseweis_app.run(timeout=30)
     naseweis_app.switch_page("content/naseweis.py").run(timeout=30)
